@@ -47,7 +47,7 @@ Then add the dependency to your app module:
 
 ```kotlin
 dependencies {
-    implementation("com.apphud:apphud-pro:3.13.6")
+    implementation("com.apphud:apphud-pro:3.13.7")
 }
 ```
 
