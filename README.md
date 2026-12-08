@@ -11,6 +11,21 @@ needs no token.
 ## Requirements
 
 - `minSdk` 26 or later, which the Apphud SDK requires.
+- Core library desugaring, which the SDK requires from 3.14.0. Without it the build stops with `Dependency
+  'com.apphud:apphud-pro:3.14.0' requires core library desugaring to be enabled`. In your app module's
+  `build.gradle.kts`:
+
+  ```kotlin
+  android {
+      compileOptions {
+          isCoreLibraryDesugaringEnabled = true
+      }
+  }
+
+  dependencies {
+      coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+  }
+  ```
 - Your app's own `google-services.json` with the Google Services Gradle plugin applied, as for any Firebase app. The
   SDK reports analytics through Firebase.
 
@@ -47,7 +62,7 @@ Then add the dependency to your app module:
 
 ```kotlin
 dependencies {
-    implementation("com.apphud:apphud-pro:3.13.7")
+    implementation("com.apphud:apphud-pro:3.14.0")
 }
 ```
 
